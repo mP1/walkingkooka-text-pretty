@@ -79,7 +79,7 @@ final class TableNotEmptyColumnList extends AbstractList<CharSequence>
     @Override
     public ImmutableList<CharSequence> subList(final int from,
                                                final int to) {
-        return this.subListMaybeSame(
+        return this.subListMaybeSameOrFail(
             from,
             to
         );
