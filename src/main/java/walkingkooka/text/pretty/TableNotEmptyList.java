@@ -247,7 +247,7 @@ abstract class TableNotEmptyList<T> extends AbstractList<T> implements Immutable
     @Override
     public final ImmutableList<T> subList(final int from,
                                           final int to) {
-        return this.subListMaybeSame(
+        return this.subListMaybeSameOrFail(
             from,
             to
         );
