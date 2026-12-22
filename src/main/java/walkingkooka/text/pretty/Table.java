@@ -279,7 +279,7 @@ public abstract class Table implements TreePrintable {
         checkRow(startRow);
         checkWindowText(windowText);
 
-        final List<List<CharSequence>> rowWindowText = Lists.autoExpandArray();
+        final List<List<CharSequence>> rowWindowText = Lists.autoExpand();
 
         int column = 0;
 
@@ -292,7 +292,7 @@ public abstract class Table implements TreePrintable {
                     if (null != cellText) {
                         List<CharSequence> rowText = rowWindowText.get(row);
                         if (null == rowText) {
-                            rowText = Lists.autoExpandArray();
+                            rowText = Lists.autoExpand();
                         }
                         rowWindowText.set(row, rowText);
 
