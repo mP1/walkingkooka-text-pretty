@@ -38,7 +38,7 @@ final class ColumnsExtractorCharSequenceFunction<T> implements Function<T, List<
 
         final List<Function<T, CharSequence>> copy = Lists.immutable(transformers);
         if (copy.isEmpty()) {
-            throw new IllegalArgumentException("Expected at least one transformer, but got none");
+            throw new IllegalArgumentException("Missing transformer");
         }
         return new ColumnsExtractorCharSequenceFunction<>(copy);
     }
