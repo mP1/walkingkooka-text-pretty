@@ -2524,7 +2524,7 @@ public final class TableNotEmptyTest extends TableTestCase3<TableNotEmpty>
                     1,
                     Y
                 ).setCell(
-                    0,
+                    2,
                     2,
                     Z
                 ),
@@ -2540,6 +2540,25 @@ public final class TableNotEmptyTest extends TableTestCase3<TableNotEmpty>
                     Y
                 )
         );
+    }
+
+    @Test
+    public void testSetHeightDecreaseWithMissingRow() {
+        final Table table = Table.empty()
+            .setCell(1, 0, X)
+            .setCell(0, 2, Y)
+            .setCell(2, 2, Z);
+
+        final Table shorter = table.setHeight(2);
+        this.widthAndCheck(shorter, 2);
+        this.check(
+            shorter,
+            list(MISSING, X),
+            list(MISSING, MISSING)
+        );
+
+        this.rowAndCheck(shorter.setHeight(3), 2, MISSING, MISSING);
+        this.rowAndCheck(table, 2, Y, MISSING, Z);
     }
 
     @Test
@@ -2828,6 +2847,17 @@ public final class TableNotEmptyTest extends TableTestCase3<TableNotEmpty>
                 )
             )
         );
+    }
+
+    @Test
+    public void testSetSizeLessHeightPreservesRequestedWidth() {
+        final Table table = Table.empty()
+            .setCell(0, 0, X)
+            .setCell(2, 1, Y)
+            .setSize(3, 1);
+
+        this.widthAndCheck(table, 3);
+        this.rowAndCheck(table, 0, X, MISSING, MISSING);
     }
 
     @Test

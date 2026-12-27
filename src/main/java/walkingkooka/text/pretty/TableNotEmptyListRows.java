@@ -72,9 +72,15 @@ final class TableNotEmptyListRows extends TableNotEmptyList<TableNotEmptyListRow
     }
 
     int findAndSetWidth() {
+        final int width = this.findWidth(this.size);
+        this.setWidth(width);
+        return width;
+    }
+
+    int findWidth(final int height) {
         int width = 0;
 
-        int row = this.size;
+        int row = height;
         for (final Object element : this.elements) {
             if (row <= 0) {
                 break;
@@ -87,15 +93,23 @@ final class TableNotEmptyListRows extends TableNotEmptyList<TableNotEmptyListRow
             row--;
         }
 
-        this.setWidth(width);
-
         return width;
     }
 
     @Override
     TableNotEmptyListRows copy() {
+        return this.copy(this.size);
+    }
+
+    TableNotEmptyListRows copy(final int height) {
         final Object[] elements = this.elements;
-        final int elementCount = this.elementCount;
+        int elementCount = this.elementCount;
+        if (height < elementCount) {
+            elementCount = height;
+            while (elementCount > 0 && null == elements[elementCount - 1]) {
+                elementCount--;
+            }
+        }
 
         final Object[] newElements = new Object[elements.length];
         for (int i = 0; i < elementCount; i++) {
@@ -107,7 +121,7 @@ final class TableNotEmptyListRows extends TableNotEmptyList<TableNotEmptyListRow
         }
 
         final TableNotEmptyListRows copy = new TableNotEmptyListRows(newElements);
-        copy.size = this.size;
+        copy.size = height;
         copy.elementCount = elementCount;
         copy.missing.width = this.missing.width;
         return copy;
