@@ -414,22 +414,10 @@ public abstract class Table implements TreePrintable {
             table = this;
         } else {
             final TableNotEmptyListRows rows = this.rows()
-                .copy();
+                .copy(height);
 
-            int newWidth = width;
-
-            if (height != currentHeight) {
-                rows.size = height;
-
-                if (height < currentHeight) {
-                    if (currentWidth == newWidth) {
-                        rows.findAndSetWidth(); // width didnt change but height did, need to find new width
-                    }
-                }
-            }
-
-            if (currentWidth != newWidth) {
-                rows.setWidth(newWidth);
+            if (currentWidth != width) {
+                rows.setWidth(width);
             }
 
             table = TableNotEmpty.with(
@@ -520,11 +508,20 @@ public abstract class Table implements TreePrintable {
     abstract public int height();
 
     /**
-     * Returns a {@link Table} with the given height.
+     * Returns a {@link Table} with the given height. When rows are removed, the width shrinks to fit
+     * the widest remaining row unless all remaining rows are empty.
      */
     public final Table setHeight(final int height) {
+        int width = this.width();
+        if (height > 0 && height < this.height()) {
+            final int remainingWidth = this.rows().findWidth(height);
+            if (remainingWidth > 0) {
+                width = remainingWidth;
+            }
+        }
+
         return this.setSize(
-            this.width(),
+            width,
             height
         );
     }
