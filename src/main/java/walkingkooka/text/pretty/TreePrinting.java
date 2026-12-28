@@ -51,7 +51,8 @@ public interface TreePrinting<P extends Path<P, N> & Comparable<P>, N extends Pa
                    final IndentingPrinter printer);
 
     /**
-     * A {@link Set} holding the children for the just called parent. The children could be printed one per line or several across.
+     * Receives the leaves of the current branch. With {@link TreePrintingBranches#VISITED},
+     * leaves separated by a branch are delivered in separate groups to preserve their order.
      */
     void children(final Set<P> paths,
                   final IndentingPrinter printer);
