@@ -70,7 +70,7 @@ abstract class TableCollector implements Collector<List<CharSequence>, Table, Ta
      * Tables are immutable just return the last {@link Table}.
      */
     @Override
-    public Function<Table, Table> finisher() {
+    public final Function<Table, Table> finisher() {
         return this::finisher;
     }
 
