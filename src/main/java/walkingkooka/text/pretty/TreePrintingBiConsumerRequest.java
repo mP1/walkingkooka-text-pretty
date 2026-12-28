@@ -105,7 +105,12 @@ final class TreePrintingBiConsumerRequest<P extends Path<P, N> & Comparable<P>,
 
         private Node child(final P path) {
             if (null != this.sorted) {
-                return this.sorted.computeIfAbsent(path, Node::new);
+                Node child = this.sorted.get(path);
+                if (null == child) {
+                    child = new Node(path);
+                    this.sorted.put(path, child);
+                }
+                return child;
             }
 
             if (false == this.visited.isEmpty()) {
