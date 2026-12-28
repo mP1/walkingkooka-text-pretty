@@ -39,6 +39,7 @@ final class CsvListCharSequenceFunction implements Function<CharSequence, List<C
         this.delimiter = delimiter;
     }
 
+    @Override
     public List<CharSequence> apply(final CharSequence text) {
         Objects.requireNonNull(text, "text");
 
