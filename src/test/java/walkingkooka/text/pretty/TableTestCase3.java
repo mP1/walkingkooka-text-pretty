@@ -78,6 +78,151 @@ public abstract class TableTestCase3<T extends Table> extends TableTestCase2<T> 
     }
 
     @Test
+    public final void testSetColSpan() {
+        final Table table = this.createTable()
+            .setCell(1, 0, "cell")
+            .setColSpan(1, 0, 3);
+
+        this.colSpanAndCheck(
+            table,
+            0,
+            1,
+            3
+        );
+        this.cellAndCheck(
+            table,
+            1,
+            0,
+            "cell"
+        );
+    }
+
+    @Test
+    public final void testSetColSpanResetsToOne() {
+        final Table table = this.createTable()
+            .setColSpan(1, 0, 3)
+            .setColSpan(1, 0, 1);
+
+        this.colSpanAndCheck(
+            table,
+            0,
+            1,
+            1
+        );
+    }
+
+    @Test
+    public final void testSetColSpanEmptyTable() {
+        this.colSpanAndCheck(
+            this.createTable().setColSpan(3, 2, 2),
+            2,
+            3,
+            2
+        );
+        this.widthAndCheck(
+            this.createTable().setColSpan(3, 2, 2),
+            5
+        );
+        this.heightAndCheck(
+            this.createTable().setColSpan(3, 2, 2),
+            3
+        );
+    }
+
+    @Test
+    public final void testSetColSpanInvalid() {
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> this.createTable().setColSpan(0, 0, 0)
+        );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> this.createTable().setColSpan(0, 0, -1)
+        );
+    }
+
+    @Test
+    public final void testSetColSpanInvalidColumnFails() {
+        assertThrows(
+            IndexOutOfBoundsException.class,
+            () -> this.createTable().setColSpan(-1, 0, 2)
+        );
+    }
+
+    @Test
+    public final void testSetColSpanInvalidRowFails() {
+        assertThrows(
+            IndexOutOfBoundsException.class,
+            () -> this.createTable().setColSpan(0, -1, 2)
+        );
+    }
+
+    @Test
+    public final void testSetColSpanAndCopy() {
+        final Table table = this.createTable()
+            .setColSpan(1, 0, 2);
+
+        this.colSpanAndCheck(
+            table.setSize(3, 2)
+                .setSize(2, 1),
+            0,
+            1,
+            2
+        );
+    }
+
+    @Test
+    public final void testSetColSpanAndSetRowsPreservesOutsideWindow() {
+        final Table table = this.createTable()
+            .setColSpan(2, 0, 3)
+            .setRows(
+                0,
+                0,
+                Lists.of(Lists.of("replacement"))
+            );
+
+        this.colSpanAndCheck(
+            table,
+            0,
+            2,
+            3
+        );
+    }
+
+    @Test
+    public final void testSetColSpanAndSetRowsResetsInsideWindow() {
+        final Table table = this.createTable()
+            .setColSpan(0, 0, 3)
+            .setRows(
+                0,
+                0,
+                Lists.of(Lists.of("replacement"))
+            );
+
+        this.colSpanAndCheck(
+            table,
+            0,
+            0,
+            1
+        );
+    }
+
+    @Test
+    public final void testSetColSpanAndSetWidthTruncates() {
+        final Table table = this.createTable()
+            .setColSpan(2, 0, 3)
+            .setWidth(2)
+            .setWidth(5);
+
+        this.colSpanAndCheck(
+            table,
+            0,
+            2,
+            1
+        );
+    }
+
+    @Test
     public final void testColSpanInvalidRowFails() {
         assertThrows(
             IndexOutOfBoundsException.class,

@@ -103,7 +103,42 @@ public abstract class Table implements TreePrintable {
         checkRow(row);
         checkColumn(column);
 
-        return 1;
+        return row < this.height() && column < this.width() ?
+            this.colSpan0(row, column) :
+            1;
+    }
+
+    abstract int colSpan0(final int row,
+                          final int column);
+
+    /**
+     * Sets the number of columns occupied by the cell at the given column and row.
+     */
+    public final Table setColSpan(final int column,
+                                  final int row,
+                                  final int colSpan) {
+        checkColumn(column);
+        checkRow(row);
+        checkColSpan(colSpan);
+
+        return this.setSize(
+            Math.max(this.width(), column + colSpan),
+            Math.max(this.height(), row + 1)
+        ).setColSpan0(
+            row,
+            column,
+            colSpan
+        );
+    }
+
+    abstract Table setColSpan0(final int row,
+                               final int column,
+                               final int colSpan);
+
+    private static void checkColSpan(final int colSpan) {
+        if (colSpan < 1) {
+            throw new IllegalArgumentException("Invalid colSpan " + colSpan + " < 1");
+        }
     }
 
     // setCell..........................................................................................................
@@ -212,6 +247,10 @@ public abstract class Table implements TreePrintable {
                         column,
                         oldTableRow.get(column)
                     );
+                    final int colSpan = oldTableRow.colSpan(column);
+                    if (1 != colSpan) {
+                        newTableRow.setColSpan(column, colSpan);
+                    }
                     column++;
                 }
             } else {
@@ -231,13 +270,19 @@ public abstract class Table implements TreePrintable {
 
             // copy the columns after window
             if (null != oldTableRow) {
-                final int endOfRow = oldTableRow.size;
+                final int endOfRow = oldTableRow.width;
 
                 while (column < endOfRow) {
-                    newTableRow.setAuto(
-                        column,
-                        oldTableRow.get(column)
-                    );
+                    if (column < oldTableRow.size) {
+                        newTableRow.setAuto(
+                            column,
+                            oldTableRow.get(column)
+                        );
+                    }
+                    final int colSpan = oldTableRow.colSpan(column);
+                    if (1 != colSpan) {
+                        newTableRow.setColSpan(column, colSpan);
+                    }
                     column++;
                 }
             }

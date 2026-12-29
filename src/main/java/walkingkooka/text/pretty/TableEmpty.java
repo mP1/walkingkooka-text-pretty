@@ -51,6 +51,19 @@ final class TableEmpty extends Table {
 
     private final static CharSequence MISSING_CELL = CharSequences.empty();
 
+    @Override
+    int colSpan0(final int row,
+                 final int column) {
+        return 1;
+    }
+
+    @Override
+    Table setColSpan0(final int row,
+                      final int column,
+                      final int colSpan) {
+        throw new UnsupportedOperationException();
+    }
+
     // setCell..........................................................................................................
 
     /**

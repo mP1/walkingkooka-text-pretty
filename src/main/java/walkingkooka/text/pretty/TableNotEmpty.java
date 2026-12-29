@@ -132,6 +132,41 @@ final class TableNotEmpty extends Table {
             .get(column);
     }
 
+    @Override
+    int colSpan0(final int row,
+                 final int column) {
+        return this.rows.get(row)
+            .colSpan(column);
+    }
+
+    @Override
+    Table setColSpan0(final int row,
+                      final int column,
+                      final int colSpan) {
+        final TableNotEmptyListRows rows = this.rows.copy();
+        TableNotEmptyListRow rowText = rows.get(row);
+        if (null == rowText) {
+            rowText = TableNotEmptyListRow.with(this.width);
+            rowText.setWidth(this.width);
+        } else {
+            rowText = rowText.copy();
+        }
+
+        rowText.setColSpan(
+            column,
+            colSpan
+        );
+        rows.setAuto(
+            row,
+            rowText
+        );
+
+        return with(
+            rows,
+            this.width
+        );
+    }
+
     // setCell..........................................................................................................
 
     @Override
@@ -367,7 +402,17 @@ final class TableNotEmpty extends Table {
     }
 
     private boolean equals0(final Table other) {
-        return this.rows().equals(other.rows());
+        boolean equals = this.rows().equals(other.rows()) &&
+            this.width() == other.width() &&
+            this.height() == other.height();
+
+        for (int row = 0; equals && row < this.height(); row++) {
+            for (int column = 0; equals && column < this.width; column++) {
+                equals = this.colSpan(row, column) == other.colSpan(row, column);
+            }
+        }
+
+        return equals;
     }
 
     @GwtIncompatible
