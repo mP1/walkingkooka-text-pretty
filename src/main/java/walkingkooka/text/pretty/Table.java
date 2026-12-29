@@ -608,4 +608,3 @@ public abstract class Table implements TreePrintable {
         printer.outdent();
     }
 }
-

@@ -752,4 +752,3 @@ public abstract class TableTestCase3<T extends Table> extends TableTestCase2<T> 
         return this.createTable();
     }
 }
-
