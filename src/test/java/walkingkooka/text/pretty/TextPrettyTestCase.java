@@ -17,17 +17,11 @@
 
 package walkingkooka.text.pretty;
 
-import walkingkooka.reflect.ClassTesting;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PackagePrivateClassTesting;
 
-public abstract class TextPrettyTestCase<T> implements ClassTesting<T> {
+public abstract class TextPrettyTestCase<T> implements PackagePrivateClassTesting<T> {
 
     TextPrettyTestCase() {
         super();
-    }
-
-    @Override
-    public final JavaVisibility typeVisibility() {
-        return JavaVisibility.PACKAGE_PRIVATE;
     }
 }
