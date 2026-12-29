@@ -93,6 +93,19 @@ public abstract class Table implements TreePrintable {
     abstract CharSequence cell0(final int column,
                                 final int row);
 
+    // colSpan.........................................................................................................
+
+    /**
+     * Returns the number of columns occupied by the cell at the given row and column.
+     */
+    public final int colSpan(final int row,
+                             final int column) {
+        checkRow(row);
+        checkColumn(column);
+
+        return 1;
+    }
+
     // setCell..........................................................................................................
 
     /**
@@ -595,3 +608,4 @@ public abstract class Table implements TreePrintable {
         printer.outdent();
     }
 }
+
