@@ -34,6 +34,65 @@ public abstract class TableTestCase3<T extends Table> extends TableTestCase2<T> 
 
     final static CharSequence MISSING = Table.MISSING_TEXT;
 
+    @Test
+    public final void testColSpanEmptyTable() {
+        this.colSpanAndCheck(
+            this.createTable(),
+            0,
+            0,
+            1
+        );
+    }
+
+    @Test
+    public final void testColSpanCell() {
+        this.colSpanAndCheck(
+            this.createTable()
+                .setCell(1, 0, "cell"),
+            0,
+            1,
+            1
+        );
+    }
+
+    @Test
+    public final void testColSpanNonZeroRowAndColumn() {
+        this.colSpanAndCheck(
+            this.createTable()
+                .setCell(3, 2, "cell"),
+            2,
+            3,
+            1
+        );
+    }
+
+    @Test
+    public final void testColSpanMissingCell() {
+        this.colSpanAndCheck(
+            this.createTable()
+                .setCell(0, 0, "cell"),
+            1,
+            1,
+            1
+        );
+    }
+
+    @Test
+    public final void testColSpanInvalidRowFails() {
+        assertThrows(
+            IndexOutOfBoundsException.class,
+            () -> this.createTable().colSpan(-1, 0)
+        );
+    }
+
+    @Test
+    public final void testColSpanInvalidColumnFails() {
+        assertThrows(
+            IndexOutOfBoundsException.class,
+            () -> this.createTable().colSpan(0, -1)
+        );
+    }
+
     TableTestCase3() {
         super();
     }
@@ -529,6 +588,17 @@ public abstract class TableTestCase3<T extends Table> extends TableTestCase2<T> 
         );
     }
 
+    final void colSpanAndCheck(final Table table,
+                               final int row,
+                               final int column,
+                               final int expected) {
+        this.checkEquals(
+            expected,
+            table.colSpan(row, column),
+            () -> "column span at " + row + "," + column + " in " + table.toStringTest()
+        );
+    }
+
     final Table createAndSetRow(final int row,
                                 final CharSequence... text) {
         return this.createAndSetRow(
@@ -682,3 +752,4 @@ public abstract class TableTestCase3<T extends Table> extends TableTestCase2<T> 
         return this.createTable();
     }
 }
+
