@@ -17,10 +17,10 @@
 
 package walkingkooka.text.pretty;
 
-import walkingkooka.reflect.ClassTesting2;
+import walkingkooka.reflect.PackagePrivateClassTesting;
 
 public abstract class CsvListCharSequenceFunctionTestCase<T> extends TextPrettyTestCase<T>
-    implements ClassTesting2<T> {
+    implements PackagePrivateClassTesting<T> {
 
     CsvListCharSequenceFunctionTestCase() {
         super();
