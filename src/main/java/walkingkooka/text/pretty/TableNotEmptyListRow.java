@@ -79,9 +79,50 @@ final class TableNotEmptyListRow extends TableNotEmptyList<CharSequence> {
             this.size,
             width
         );
+
+        final int[] colSpans = this.colSpans;
+        if (null != colSpans) {
+            for (int c = width; c < colSpans.length; c++) {
+                colSpans[c] = 0;
+            }
+        }
     }
 
     int width;
+
+    int colSpan(final int column) {
+        final int[] colSpans = this.colSpans;
+        final int colSpan = null == colSpans || column >= colSpans.length ?
+            0 :
+            colSpans[column];
+
+        return 0 == colSpan ? 1 : colSpan;
+    }
+
+    void setColSpan(final int column,
+                    final int colSpan) {
+        int[] colSpans = this.colSpans;
+        if (null == colSpans || column >= colSpans.length) {
+            final int[] newColSpans = new int[TableNotEmptyList.computeCapacity(column)];
+            if (null != colSpans) {
+                System.arraycopy(
+                    colSpans,
+                    0,
+                    newColSpans,
+                    0,
+                    colSpans.length
+                );
+            }
+            colSpans = newColSpans;
+            this.colSpans = colSpans;
+        }
+
+        colSpans[column] = 1 == colSpan ?
+            0 :
+            colSpan;
+    }
+
+    private int[] colSpans;
 
     @Override
     TableNotEmptyListRow copy() {
@@ -103,6 +144,20 @@ final class TableNotEmptyListRow extends TableNotEmptyList<CharSequence> {
         copy.size = this.size;
         copy.elementCount = elementCount;
         copy.width = this.width;
+
+        final int[] colSpans = this.colSpans;
+        if (null != colSpans) {
+            final int[] colSpansCopy = new int[colSpans.length];
+            System.arraycopy(
+                colSpans,
+                0,
+                colSpansCopy,
+                0,
+                colSpans.length
+            );
+            copy.colSpans = colSpansCopy;
+        }
+
         return copy;
     }
 
@@ -120,7 +175,13 @@ final class TableNotEmptyListRow extends TableNotEmptyList<CharSequence> {
 
     @Override
     boolean equalsTableNotEmptyListRow(final TableNotEmptyListRow other) {
-        return this.equalsTableNotEmptyList(other);
+        boolean equals = this.equalsTableNotEmptyList(other);
+
+        for (int column = 0; equals && column < this.width; column++) {
+            equals = this.colSpan(column) == other.colSpan(column);
+        }
+
+        return equals;
     }
 
     @Override
