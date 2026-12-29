@@ -151,6 +151,65 @@ public final class TreePrintingBiConsumerTest implements ClassTesting2<TreePrint
     }
 
     @Test
+    public void testVisitedReturnsToBranch() {
+        this.printTreeAndCheck2((p) -> TreePrintingBranches.VISITED,
+            Sets.of("/A/B", "/C/D", "/A/E"),
+            "A\n" +
+                ">B\n" +
+                "C\n" +
+                ">D\n" +
+                "A\n" +
+                ">E\n");
+    }
+
+    @Test
+    public void testVisitedLeavesBetweenBranches() {
+        this.printTreeAndCheck2((p) -> TreePrintingBranches.VISITED,
+            Sets.of("/A/B", "/first", "/second", "/A/C", "/A/D"),
+            "A\n" +
+                ">B\n" +
+                "first\n" +
+                "second\n" +
+                "A\n" +
+                ">C\n" +
+                ">D\n");
+    }
+
+    @Test
+    public void testVisitedExplicitParentIsNotALeaf() {
+        this.printTreeAndCheck2((p) -> TreePrintingBranches.VISITED,
+            Sets.of("/A/B", "/first", "/A", "/last"),
+            "A\n" +
+                ">B\n" +
+                "first\n" +
+                "last\n");
+    }
+
+    @Test
+    public void testVisitedReturnsToNestedBranchWithSortedLeaves() {
+        this.printTreeAndCheck2((p) -> p.toString().equals("/root") ? TreePrintingBranches.VISITED : TreePrintingBranches.SORTED,
+            Sets.of("/root/A/c", "/root/A/b", "/root/B/d", "/root/A/a"),
+            "root\n" +
+                ">A\n" +
+                ">>b\n" +
+                ">>c\n" +
+                ">B\n" +
+                ">>d\n" +
+                ">A\n" +
+                ">>a\n");
+    }
+
+    @Test
+    public void testSortedCombinesNonConsecutiveBranches() {
+        this.printTreeAndCheck(Sets.of("/A/E", "/C/D", "/A/B"),
+            "A\n" +
+                ">B\n" +
+                ">E\n" +
+                "C\n" +
+                ">D\n");
+    }
+
+    @Test
     public void testMixedTreePrintingBranches() {
         this.printTreeAndCheck2((p) -> p.toString().equals("/branch1/branch3") ? TreePrintingBranches.SORTED : TreePrintingBranches.VISITED,
             Sets.of("/branch1/branch3/leaf3", "/branch1/branch3/leaf2", "/branch1/branch2/leaf1", "/771", "/992", "/883", "/004"),
