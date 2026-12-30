@@ -3316,6 +3316,30 @@ public final class TableNotEmptyTest extends TableTestCase3<TableNotEmpty>
         );
     }
 
+    @Test
+    public void testTreePrintWithColSpan() {
+        this.treePrintAndCheck(
+            this.createTable()
+                .setColSpan(0, 2, 2)
+                .setColSpan(1, 0, 2),
+            "Table\n" +
+                "  width: 3\n" +
+                "  height: 3\n" +
+                "  row: 0\n" +
+                "    \"r0c0\"\n" +
+                "    \"r0c1\" colspan=2\n" +
+                "    \"r0c2\"\n" +
+                "  row: 1\n" +
+                "    \"r1c0\"\n" +
+                "    \"r1c1\"\n" +
+                "    \"r1c2\"\n" +
+                "  row: 2\n" +
+                "    \"r2c0\" colspan=2\n" +
+                "    \"r2c1\"\n" +
+                "    \"r2c2\"\n"
+        );
+    }
+
     // helpers..........................................................................................................
 
     @Override
