@@ -137,6 +137,52 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
                 "a23  b456\n");
     }
 
+    @Test
+    public void testTableRowWithColSpan() {
+        final Table table = TextPretty.table()
+            .setRow(0, Lists.of("Victoria  ", "6000000", "$12.00"))
+            .setRow(1, Lists.of("Queensland", "4000000", "$11.75"))
+            .setColSpan(0, 1, 2);
+        final RowColumnsToLineCharSequenceFunction function = RowColumnsToLineCharSequenceFunction.with(
+            column -> 2,
+            LineEnding.NL
+        );
+        final String first = function.apply(table.row(0)).toString();
+        final String second = function.apply(table.row(1)).toString();
+        this.checkEquals("Victoria    6000000  $12.00\n", first);
+        this.checkEquals("Queensland           $11.75\n", second);
+        this.checkEquals(first.indexOf("$12.00"), second.indexOf("$11.75"));
+        this.checkEquals(false, second.contains("4000000"));
+    }
+
+    @Test
+    public void testTableRowWithoutColSpanMatchesList() {
+        final List<CharSequence> columns = Lists.of("a11\na1", "b2", "c3\nd4");
+        final Table table = TextPretty.table().setRow(0, columns);
+        final RowColumnsToLineCharSequenceFunction function = this.createFunction();
+        this.checkEquals("a11 b2  c3\na1      d4\n", function.apply(columns).toString());
+        this.checkEquals(function.apply(columns).toString(), function.apply(table.row(0)).toString());
+    }
+
+    @Test
+    public void testTableRowWithColSpanAtRightEdge() {
+        final Table table = TextPretty.table()
+            .setRow(0, Lists.of("a", "b\nbb", "covered"))
+            .setColSpan(1, 0, 2);
+        final RowColumnsToLineCharSequenceFunction function = this.createFunction();
+        this.checkEquals("a b\n  bb\n", function.apply(table.row(0)).toString());
+        // A span starting at the last populated column grows the public table.
+        final Table lastColumnSpan = table.setColSpan(1, 0, 1).setColSpan(2, 0, 2);
+        this.checkEquals(
+            "a b   covered\n  bb\n",
+            function.apply(lastColumnSpan.row(0)).toString()
+        );
+        this.checkEquals(
+            "a b   covered\n  bb\n",
+            function.apply(lastColumnSpan.setSize(3, 1).row(0)).toString()
+        );
+    }
+
     // toString.........................................................................................................
 
     @Test

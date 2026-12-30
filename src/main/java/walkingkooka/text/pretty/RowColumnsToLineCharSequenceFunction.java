@@ -69,7 +69,9 @@ final class RowColumnsToLineCharSequenceFunction implements Function<List<CharSe
             .orElse(0);
 
         final int columnCount = columnToLines.size();
-        final int lastColumn = columnCount - 1;
+        final TableNotEmptyListRow tableRow = columns instanceof TableNotEmptyListRow ?
+            (TableNotEmptyListRow) columns :
+            null;
 
         final StringBuilder all = new StringBuilder();
 
@@ -77,21 +79,32 @@ final class RowColumnsToLineCharSequenceFunction implements Function<List<CharSe
 
             final StringBuilder text = new StringBuilder();
 
-            for (int c = 0; c < columnCount; c++) {
+            for (int c = 0; c < columnCount; ) {
                 final MultiLineCharSequence rows = columnToLines.get(c);
                 final CharSequence columnText = r < rows.lineCount() ?
                     rows.line(r) :
                     "";
-                // only add padding to columns that are not the last.
-                if (c < lastColumn) {
-                    final CharSequence padded = CharSequences.padRight(columnText,
-                        rows.maxWidth(),
-                        ' ');
-                    text.append(padded);
-                    text.append(this.pad(c));
+                final int colSpan = Math.min(
+                    columnCount - c,
+                    null != tableRow ? Math.max(1, tableRow.colSpan(c)) : 1
+                );
+                final int nextColumn = c + colSpan;
+
+                // Include the widths and internal padding of covered columns.
+                if (nextColumn < columnCount) {
+                    int spanWidth = rows.maxWidth();
+                    for (int covered = c + 1; covered < nextColumn; covered++) {
+                        spanWidth += this.rightPaddings.applyAsInt(covered - 1) +
+                            columnToLines.get(covered).maxWidth();
+                    }
+                    text.append(
+                        CharSequences.padRight(columnText, spanWidth, ' ')
+                    );
+                    text.append(this.pad(nextColumn - 1));
                 } else {
                     text.append(columnText);
                 }
+                c = nextColumn;
             }
 
             all.append(CharSequences.trimRight(text))
