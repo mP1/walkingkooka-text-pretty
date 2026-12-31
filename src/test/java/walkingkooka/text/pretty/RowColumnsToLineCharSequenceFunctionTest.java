@@ -82,7 +82,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testOneLineColumnsIncludesEmptyColumn() {
+    public void testApplyOneLineColumnsIncludesEmptyColumn() {
         this.applyAndCheck2(
             Lists.of("", "b2", "c3"),
             " b2  c3\n"
@@ -90,7 +90,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testOneLineColumnsTrailingCr() {
+    public void testApplyOneLineColumnsTrailingCr() {
         this.applyAndCheck2(
             Lists.of("a1\r", "b2", "c3"),
             "a1 b2  c3\n"
@@ -98,7 +98,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testOneLineColumnsTrailingNl() {
+    public void testApplyOneLineColumnsTrailingNl() {
         this.applyAndCheck2(
             Lists.of("a1\n", "b2", "c3"),
             "a1 b2  c3\n"
@@ -106,7 +106,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testOneLineColumnsTrailingCrNl() {
+    public void testApplyOneLineColumnsTrailingCrNl() {
         this.applyAndCheck2(
             Lists.of("a1\r\n", "b2", "c3"),
             "a1 b2  c3\n"
@@ -114,7 +114,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testMultiLineColumnsNl() {
+    public void testApplyMultiLineColumnsNl() {
         this.applyAndCheck2(
             Lists.of("a1", "b2", "c3\nd4"),
             "a1 b2  c3\n" +
@@ -123,7 +123,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testMultiLineColumnsCr() {
+    public void testApplyMultiLineColumnsCr() {
         this.applyAndCheck2(
             Lists.of("a1", "b2", "c3\rd4"),
             "a1 b2  c3\n" +
@@ -132,7 +132,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testMultiLineColumnsCrNl() {
+    public void testApplyMultiLineColumnsCrNl() {
         this.applyAndCheck2(
             Lists.of("a1", "b2", "c3\r\nd4"),
             "a1 b2  c3\n" +
@@ -141,7 +141,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testMultiLineColumns2() {
+    public void testApplyMultiLineColumns2() {
         this.applyAndCheck2(
             Lists.of("a1\n\na13", "b21\nb22", "c3\nd4"),
             "a1  b21  c3\n" +
@@ -151,7 +151,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testMultiLineColumnsPadded() {
+    public void testApplyMultiLineColumnsPadded() {
         this.applyAndCheck2(
             Lists.of("a11\na1", "b2", "c3\nd4"),
             "a11 b2  c3\n" +
@@ -160,7 +160,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testMultiLineLastColumnDifferentWidths() {
+    public void testApplyMultiLineLastColumnDifferentWidths() {
         this.applyAndCheck2(
             Lists.of("a1", "b2", "c33\nd4"),
             "a1 b2  c33\n" +
@@ -169,7 +169,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testMultiLineLastColumnDifferentWidths2() {
+    public void testApplyMultiLineLastColumnDifferentWidths2() {
         this.applyAndCheck2(
             Lists.of("a1", "b2", "c3\nd4"),
             "a1 b2  c3\n" +
@@ -178,7 +178,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testMultiLineColumns() {
+    public void testApplyMultiLineColumns() {
         this.applyAndCheck2(
             Lists.of("a123\n\na23", "b234\rb3\rb456", "c3"),
             "a123 b234  c3\n" +
@@ -188,7 +188,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testTableRowWithColSpan() {
+    public void testApplyTableRowWithColSpan() {
         final Table table = TextPretty.table()
             .setRow(0, Lists.of("Victoria  ", "6000000", "$12.00"))
             .setRow(1, Lists.of("Queensland", "4000000", "$11.75"))
@@ -207,7 +207,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testTableRowWithoutColSpanMatchesList() {
+    public void testApplyTableRowWithoutColSpanMatchesList() {
         final List<CharSequence> columns = Lists.of("a11\na1", "b2", "c3\nd4");
         final Table table = TextPretty.table().setRow(0, columns);
         final RowColumnsToLineCharSequenceFunction function = this.createFunction();
@@ -216,7 +216,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
     }
 
     @Test
-    public void testTableRowWithColSpanAtRightEdge() {
+    public void testApplyTableRowWithColSpanAtRightEdge() {
         final Table table = TextPretty.table()
             .setRow(0, Lists.of("a", "b\nbb", "covered"))
             .setColSpan(1, 0, 2);
