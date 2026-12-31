@@ -36,105 +36,155 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
 
     @Test
     public void testWithNullRightPaddingsFails() {
-        assertThrows(NullPointerException.class, () -> RowColumnsToLineCharSequenceFunction.with(null, LINE_ENDING));
+        assertThrows(
+            NullPointerException.class,
+            () -> RowColumnsToLineCharSequenceFunction.with(
+                null,
+                LINE_ENDING
+            )
+        );
     }
 
     @Test
     public void testWithNullLineEndingFails() {
-        assertThrows(NullPointerException.class, () -> RowColumnsToLineCharSequenceFunction.with(this.rightPaddings(), null));
+        assertThrows(
+            NullPointerException.class,
+            () -> RowColumnsToLineCharSequenceFunction.with(
+                this.rightPaddings(),
+                null
+            )
+        );
     }
 
     @Test
     public void testApplyNullFails() {
-        assertThrows(NullPointerException.class, () -> this.createFunction().apply(null));
+        assertThrows(
+            NullPointerException.class,
+            () -> this.createFunction()
+                .apply(null)
+        );
     }
 
     @Test
     public void testEmptyColumns() {
-        this.applyAndCheck2(Lists.of("", "", ""), "");
+        this.applyAndCheck2(
+            Lists.of("", "", ""),
+            ""
+        );
     }
 
     @Test
     public void testOneLineColumns() {
-        this.applyAndCheck2(Lists.of("a1", "b2", "c3"), "a1 b2  c3\n");
+        this.applyAndCheck2(
+            Lists.of("a1", "b2", "c3"),
+            "a1 b2  c3\n"
+        );
     }
 
     @Test
     public void testOneLineColumnsIncludesEmptyColumn() {
-        this.applyAndCheck2(Lists.of("", "b2", "c3"), " b2  c3\n");
+        this.applyAndCheck2(
+            Lists.of("", "b2", "c3"),
+            " b2  c3\n"
+        );
     }
 
     @Test
     public void testOneLineColumnsTrailingCr() {
-        this.applyAndCheck2(Lists.of("a1\r", "b2", "c3"), "a1 b2  c3\n");
+        this.applyAndCheck2(
+            Lists.of("a1\r", "b2", "c3"),
+            "a1 b2  c3\n"
+        );
     }
 
     @Test
     public void testOneLineColumnsTrailingNl() {
-        this.applyAndCheck2(Lists.of("a1\n", "b2", "c3"), "a1 b2  c3\n");
+        this.applyAndCheck2(
+            Lists.of("a1\n", "b2", "c3"),
+            "a1 b2  c3\n"
+        );
     }
 
     @Test
     public void testOneLineColumnsTrailingCrNl() {
-        this.applyAndCheck2(Lists.of("a1\r\n", "b2", "c3"), "a1 b2  c3\n");
+        this.applyAndCheck2(
+            Lists.of("a1\r\n", "b2", "c3"),
+            "a1 b2  c3\n"
+        );
     }
 
     @Test
     public void testMultiLineColumnsNl() {
-        this.applyAndCheck2(Lists.of("a1", "b2", "c3\nd4"),
+        this.applyAndCheck2(
+            Lists.of("a1", "b2", "c3\nd4"),
             "a1 b2  c3\n" +
-                "       d4\n");
+                "       d4\n"
+        );
     }
 
     @Test
     public void testMultiLineColumnsCr() {
-        this.applyAndCheck2(Lists.of("a1", "b2", "c3\rd4"),
+        this.applyAndCheck2(
+            Lists.of("a1", "b2", "c3\rd4"),
             "a1 b2  c3\n" +
-                "       d4\n");
+                "       d4\n"
+        );
     }
 
     @Test
     public void testMultiLineColumnsCrNl() {
-        this.applyAndCheck2(Lists.of("a1", "b2", "c3\r\nd4"),
+        this.applyAndCheck2(
+            Lists.of("a1", "b2", "c3\r\nd4"),
             "a1 b2  c3\n" +
-                "       d4\n");
+                "       d4\n"
+        );
     }
 
     @Test
     public void testMultiLineColumns2() {
-        this.applyAndCheck2(Lists.of("a1\n\na13", "b21\nb22", "c3\nd4"),
+        this.applyAndCheck2(
+            Lists.of("a1\n\na13", "b21\nb22", "c3\nd4"),
             "a1  b21  c3\n" +
                 "    b22  d4\n" +
-                "a13\n");
+                "a13\n"
+        );
     }
 
     @Test
     public void testMultiLineColumnsPadded() {
-        this.applyAndCheck2(Lists.of("a11\na1", "b2", "c3\nd4"),
+        this.applyAndCheck2(
+            Lists.of("a11\na1", "b2", "c3\nd4"),
             "a11 b2  c3\n" +
-                "a1      d4\n");
+                "a1      d4\n"
+        );
     }
 
     @Test
     public void testMultiLineLastColumnDifferentWidths() {
-        this.applyAndCheck2(Lists.of("a1", "b2", "c33\nd4"),
+        this.applyAndCheck2(
+            Lists.of("a1", "b2", "c33\nd4"),
             "a1 b2  c33\n" +
-                "       d4\n");
+                "       d4\n"
+        );
     }
 
     @Test
     public void testMultiLineLastColumnDifferentWidths2() {
-        this.applyAndCheck2(Lists.of("a1", "b2", "c3\nd4"),
+        this.applyAndCheck2(
+            Lists.of("a1", "b2", "c3\nd4"),
             "a1 b2  c3\n" +
-                "       d4\n");
+                "       d4\n"
+        );
     }
 
     @Test
     public void testMultiLineColumns() {
-        this.applyAndCheck2(Lists.of("a123\n\na23", "b234\rb3\rb456", "c3"),
+        this.applyAndCheck2(
+            Lists.of("a123\n\na23", "b234\rb3\rb456", "c3"),
             "a123 b234  c3\n" +
                 "     b3\n" +
-                "a23  b456\n");
+                "a23  b456\n"
+        );
     }
 
     @Test
@@ -143,6 +193,7 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
             .setRow(0, Lists.of("Victoria  ", "6000000", "$12.00"))
             .setRow(1, Lists.of("Queensland", "4000000", "$11.75"))
             .setColSpan(0, 1, 2);
+
         final RowColumnsToLineCharSequenceFunction function = RowColumnsToLineCharSequenceFunction.with(
             column -> 2,
             LineEnding.NL
@@ -187,25 +238,36 @@ public final class RowColumnsToLineCharSequenceFunctionTest extends TextPrettyTe
 
     @Test
     public void testToString() {
-        this.toStringAndCheck(this.createFunction(), "RowColumn(s)->Line");
+        this.toStringAndCheck(
+            this.createFunction(),
+            "RowColumn(s)->Line"
+        );
     }
 
     // helpers..........................................................................................................
 
     @Override
     public RowColumnsToLineCharSequenceFunction createFunction() {
-        return RowColumnsToLineCharSequenceFunction.with(this.rightPaddings(), LINE_ENDING);
+        return RowColumnsToLineCharSequenceFunction.with(
+            this.rightPaddings(),
+            LINE_ENDING
+        );
     }
 
     private IntUnaryOperator rightPaddings() {
         return (c) -> c + 1;
     }
 
-    private void applyAndCheck2(final List<CharSequence> columns, final CharSequence text) {
-        this.checkEquals(text.toString(),
+    private void applyAndCheck2(final List<CharSequence> columns,
+                                final CharSequence text) {
+        this.checkEquals(
+            text.toString(),
             this.createFunction().apply(columns).toString(),
-            columns::toString);
+            columns::toString
+        );
     }
+
+    // class............................................................................................................
 
     @Override
     public Class<RowColumnsToLineCharSequenceFunction> type() {
