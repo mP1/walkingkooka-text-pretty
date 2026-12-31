@@ -82,16 +82,8 @@ public abstract class Table implements TreePrintable {
 
     // cell.............................................................................................................
 
-    final public CharSequence cell(final int column,
-                                   final int row) {
-        return this.cell0(
-            column,
-            row
-        );
-    }
-
-    abstract CharSequence cell0(final int column,
-                                final int row);
+    public abstract CharSequence cell(final int column,
+                                      final int row);
 
     // colSpan.........................................................................................................
 
