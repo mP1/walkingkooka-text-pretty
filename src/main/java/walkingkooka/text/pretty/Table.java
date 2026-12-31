@@ -635,9 +635,13 @@ public abstract class Table implements TreePrintable {
                             CharSequences.quoteAndEscape(rowText.get(column))
                         );
                         final int colSpan = this.colSpan(row, column);
-                        printer.println(
-                            1 != colSpan ? " colspan=" + colSpan : ""
-                        );
+
+                        if(1 != colSpan) {
+                            printer.print(
+                                " colspan=" + colSpan
+                            );
+                        }
+                        printer.println();
                     }
                 }
 
