@@ -126,8 +126,8 @@ final class TableNotEmpty extends Table {
      * Fetches the cell at the given coordinates. Coordinates that are out of bounds will result in a {@link IndexOutOfBoundsException}.
      */
     @Override
-    CharSequence cell0(final int column,
-                       final int row) {
+    public CharSequence cell(final int column,
+                             final int row) {
         return this.rows.get(row)
             .get(column);
     }

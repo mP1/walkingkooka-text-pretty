@@ -41,8 +41,8 @@ final class TableEmpty extends Table {
 
     // cell.............................................................................................................
     @Override
-    CharSequence cell0(final int column,
-                       final int row) {
+    public CharSequence cell(final int column,
+                             final int row) {
         checkColumn(column);
         checkRow(row);
 
