@@ -3255,7 +3255,7 @@ public final class TableNotEmptyTest extends TableTestCase3<TableNotEmpty>
     // equals...........................................................................................................
 
     @Test
-    public void testDifferentCells() {
+    public void testEqualsDifferentCells() {
         this.checkNotEquals(
             this.createTable(
                 2,
@@ -3269,7 +3269,7 @@ public final class TableNotEmptyTest extends TableTestCase3<TableNotEmpty>
     }
 
     @Test
-    public void testDifferentCellsTypeSameContent() {
+    public void testEqualsDifferentCellsTypeSameContent() {
         this.checkNotEquals(
             this.createTable(
                 1,
